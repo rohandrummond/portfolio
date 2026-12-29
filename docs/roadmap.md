@@ -13,7 +13,7 @@ Each slice is one pull request into `rebuild`. They are built in this order.
 **Delivers:** an agent can pick up the next slice from the repo alone, and commits and
 pushes to `main` are refused. [Spec](specs/agent-setup/spec.md)
 
-## 🟡 2. `scaffold`: the new app runs
+## 🟢 2. `scaffold`: the new app runs
 
 **Delivers:** Next.js is gone and a hello world Vite and React app is in its place. The
 review page and the first standards for the app code are written from it.
