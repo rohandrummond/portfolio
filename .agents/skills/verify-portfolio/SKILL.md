@@ -43,7 +43,7 @@ code. Never commit, stage or push.
 Take a screenshot at both widths, with the URL Vite printed:
 
 ```sh
-pnpm exec playwright screenshot --viewport-size 390,844 <url> .context/verify/<run>/screenshots/phone.png
+pnpm exec playwright screenshot --device "Pixel 7" --viewport-size 390,844 <url> .context/verify/<run>/screenshots/phone.png
 pnpm exec playwright screenshot --viewport-size 1280,800 <url> .context/verify/<run>/screenshots/desktop.png
 ```
 
