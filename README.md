@@ -27,7 +27,8 @@
 You need:
 
 - Node.js 24 or later
-- pnpm 10.32.1, pinned by `packageManager` in `package.json`
+- [pnpm](https://pnpm.io/installation). Any recent version switches to 12.31.0, pinned by
+  `packageManager` in `package.json`
 
 Install the packages, then the browser the tests use:
 
@@ -42,6 +43,7 @@ pnpm exec playwright install chromium
 | `pnpm build` | Builds the app into `dist/` |
 | `pnpm preview` | Serves the last build locally |
 | `pnpm check` | Checks types, lint and formatting, then builds and tests the app |
+| `pnpm format` | Rewrites files to the formatting `pnpm check` expects |
 
 - `pnpm test` uses the last build, which may be out of date. Trust `pnpm check`, which builds first
 - Stop a running `pnpm preview` before `pnpm test` or `pnpm check`. They use the same port
