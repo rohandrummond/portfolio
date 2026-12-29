@@ -5,6 +5,7 @@ const baseURL = `http://localhost:${port}`
 
 export default defineConfig({
   testDir: 'tests',
+  forbidOnly: !!process.env.CI,
   use: { baseURL },
   projects: [
     {
