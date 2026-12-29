@@ -40,11 +40,11 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Claude
-CLAUDE.md
-PLAN.md
 # local agent tooling
-.agents/
-.claude/
+.claude/*
+!.claude/skills
 .junie/
 skills-lock.json
+
+# scratch for one worktree
+.context/
