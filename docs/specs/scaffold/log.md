@@ -64,3 +64,20 @@
 - `docs/review.md` no longer lists what to leave alone. The old list named personal
   preference, what `pnpm check` reports and untouched code, and could keep a reviewer quiet
   about a real problem. Add to it once real reviews show what is noise.
+- Pin pnpm 12.31.0. The old pin was 10.32.1, and pnpm 10 loses support in April 2027. pnpm 12
+  refuses packages published in the last day unless told otherwise.
+- Ask for Oxlint 1.99 and Oxfmt 0.84 or later. The old ranges started at 1.100 and 0.85,
+  which were under a day old and failed pnpm's release age rule.
+- Turn on type-aware linting with `oxlint-tsgolint`. Rules such as
+  `typescript/no-floating-promises` were listed as on but did not run, so a missing `await`
+  in a test passed lint.
+- Make `react/only-export-components` an error. Vite's React template sets it, and a file
+  that breaks Fast Refresh otherwise gives no signal.
+- The phone project uses the Pixel 7 device at 390 by 844. The old choice was Desktop Chrome
+  at that width, which had no touch and ignored the viewport meta tag.
+- Set `forbidOnly` in CI only. The old choice dropped it for blocking a single test locally,
+  but this form does nothing outside CI.
+- Tailwind scans `src` only. It scanned every tracked file, so words in the docs became CSS.
+- Add `DOM` to the tooling types. Tests run code in the browser through `page.evaluate`, and
+  a separate config for `tests` is not worth one more file yet.
+- Add `.node-version` with 24. Worktrees stay on the Node.js that `@types/node` describes.
