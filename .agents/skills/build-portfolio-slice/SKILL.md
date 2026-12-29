@@ -6,7 +6,7 @@ description: Build a slice from its reviewed plan as an orchestrator, with helpe
 
 # Build a portfolio slice
 
-Run the plan at `docs/specs/<slice>/plan.md` to the point where the user can start committing.
+Run the plan at `docs/specs/<slice>/plan.md` to the point where it is ready to verify.
 You are the orchestrator. Helpers do the tasks, you check them. Never commit, stage or push.
 
 ## Before building
@@ -37,7 +37,7 @@ Start once every box is ticked.
 - One loop is one helper per area, all at once, over the whole diff, new files included:
   - general code review
   - clean code
-  - `docs/standards/`, with `docs/review.md` once it exists
+  - `docs/standards/`, with `docs/review.md`
   - simplification
 - General code review gets one helper for each point in the plan's review focus, and at least
   one
@@ -61,4 +61,6 @@ This table wins over any other model guidance.
 
 - Check that nothing is committed, staged or pushed
 - Add a line to `docs/specs/<slice>/log.md` for each decision made during the build
-- Tell the user what was built, what was dropped and why, and that committing is next
+- Tell the user what was built, what was dropped and why, and that verification is next
+- Tell the user to choose the same agent or a fresh one for `verify-portfolio`. The build
+  does not start it
