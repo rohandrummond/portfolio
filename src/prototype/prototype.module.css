@@ -1,0 +1,51 @@
+/* Registered as colours so the browser can fade between their values */
+@property --ink {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #000;
+}
+
+@property --grey {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #000;
+}
+
+@property --page {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #fff;
+}
+
+/* The theme sits on html because the browser paints its own canvas and scrollbars around the page */
+html:has(.site[data-theme='light']) {
+  --ink: #1a1a18;
+  --grey: #6b6b66;
+  --page: #f5f4f0;
+
+  background: var(--page);
+  color-scheme: light;
+}
+
+html:has(.site[data-theme='dark']) {
+  --ink: #e8e6e1;
+  --grey: #8a8a85;
+  --page: #0e0e0e;
+
+  background: var(--page);
+  color-scheme: dark;
+}
+
+.site {
+  background: var(--page);
+  color: var(--ink);
+  transition-property: --ink, --grey, --page;
+  transition-duration: 0.3s;
+  transition-timing-function: ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site {
+    transition-property: none;
+  }
+}
