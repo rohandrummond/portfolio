@@ -81,6 +81,12 @@ html:has(.site[data-theme='dark']) {
   font: 400 13px/28px var(--mono);
 }
 
+@media (hover: hover) {
+  :is(.contactLinks a, .themeButton):hover .icon {
+    scale: var(--grow);
+  }
+}
+
 .column {
   flex: 1;
   margin-top: 64px;
@@ -94,6 +100,32 @@ html:has(.site[data-theme='dark']) {
 
 .column a:hover {
   color: var(--grey);
+}
+
+.contactLinks {
+  display: flex;
+  gap: 16px;
+}
+
+/* Padding makes a bare icon big enough to tap */
+.contactLinks a {
+  display: inline-block;
+  margin: -8px;
+  padding: 8px;
+}
+
+.contactLinks a:hover {
+  color: var(--ink);
+}
+
+.contactLinks .icon,
+.themeButton .icon {
+  width: 18px;
+  height: 18px;
+  margin-right: 0;
+  transition:
+    rotate 0.3s ease-in-out,
+    scale 0.15s ease-out;
 }
 
 /* The tooltip renders outside the page frame, under the sticky header and the ink unless lifted */
@@ -193,5 +225,12 @@ html:has(.site[data-theme='dark']) {
 @media (prefers-reduced-motion: reduce) {
   .site {
     transition-property: none;
+  }
+
+  .faceMark,
+  .faceMark img,
+  .contactLinks .icon,
+  .themeButton .icon {
+    transition: none;
   }
 }
