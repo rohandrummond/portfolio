@@ -18,7 +18,7 @@ pushes to `main` are refused. [Spec](specs/agent-setup/spec.md)
 review page and the first standards for the app code are written from it.
 [Spec](specs/scaffold/spec.md)
 
-## 🟡 3. `prototypes`: the page design is picked
+## 🟢 3. `prototypes`: the page design is picked
 
 **Delivers:** page designs compared in the app, and one chosen.
 [Spec](specs/prototypes/spec.md)
