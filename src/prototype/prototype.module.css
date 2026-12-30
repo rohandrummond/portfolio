@@ -566,6 +566,22 @@ html:has(.site[data-theme='dark']) {
   opacity: 0;
 }
 
+.pixelInk {
+  position: fixed;
+  top: 0;
+  left: 0;
+  color: color-mix(in srgb, var(--ink) 35%, var(--page));
+  image-rendering: pixelated;
+  pointer-events: none;
+  /* The sticky header has a backing, so the ink sits above the page and blends to stay under the words */
+  z-index: 3;
+  mix-blend-mode: darken;
+}
+
+.site[data-theme='dark'] .pixelInk {
+  mix-blend-mode: lighten;
+}
+
 .faceMark {
   display: block;
   transform-origin: left center;
