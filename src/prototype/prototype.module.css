@@ -157,6 +157,24 @@ html:has(.site[data-theme='dark']) {
   margin-top: 20px;
 }
 
+.intro {
+  display: grid;
+}
+
+.intro > span {
+  grid-area: 1 / 1;
+}
+
+.introSpace {
+  visibility: hidden;
+}
+
+.role {
+  display: inline-block;
+  overflow-x: clip;
+  white-space: nowrap;
+}
+
 .visuallyHidden {
   position: absolute;
   width: 1px;
