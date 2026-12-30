@@ -73,12 +73,51 @@ html:has(.site[data-theme='dark']) {
   padding: 32px var(--gutter) 0;
 }
 
+.masthead {
+  display: flex;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  align-items: center;
+  margin: -12px 0;
+  padding: 12px 0;
+}
+
+/* The header's backing runs the full width of the window, past the column */
+.masthead::before {
+  position: absolute;
+  top: 0;
+  right: calc(50% - 50vw);
+  bottom: 0;
+  left: calc(50% - 50vw);
+  z-index: -1;
+  content: '';
+  pointer-events: none;
+}
+
+/* A blurred layer can render a shade off the page, so it only exists while content passes under */
+.masthead[data-stuck='true']::before {
+  background: color-mix(in srgb, var(--page) 75%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.wordmark a {
+  display: block;
+}
+
 .nav,
 .contactLinks,
 .footer,
 .stack {
   color: var(--grey);
   font: 400 13px/28px var(--mono);
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin-left: auto;
 }
 
 .themeButton {
@@ -100,6 +139,24 @@ html:has(.site[data-theme='dark']) {
 
 .site[data-theme='dark'] .themeButton .icon {
   rotate: 180deg;
+}
+
+.nav ul {
+  display: flex;
+  gap: 24px;
+}
+
+/* The margin takes back what the padding adds, so the links are 44px to tap without taking up more room */
+.nav a {
+  display: inline-block;
+  margin: -8px -12px;
+  padding: 8px 12px;
+  white-space: nowrap;
+}
+
+.nav a:hover,
+.nav a[aria-current='page'] {
+  color: var(--ink);
 }
 
 .column {
@@ -362,6 +419,10 @@ html:has(.site[data-theme='dark']) {
 
   /* The sky words are the one part of the line whose length is not known */
   .footerSky {
+    display: none;
+  }
+
+  .menu {
     display: none;
   }
 }
