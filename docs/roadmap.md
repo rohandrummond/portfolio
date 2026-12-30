@@ -23,12 +23,16 @@ review page and the first standards for the app code are written from it.
 **Delivers:** page designs compared in the app, and one chosen.
 [Spec](specs/prototypes/spec.md)
 
-## Later
+## 🔴 4. `implement-rebuild`: the picked design is built properly
 
-- Review the picked prototype's code, and swap hand built parts for a library where one does
-  the job better
-- Write the real about text and project summaries
-- Build the real site from the picked prototype and ship it over the placeholder
+**Delivers:** the About and Projects pages, built from the picked prototype with the real text,
+project pictures and tests. Hand built parts are swapped for a library where one does the job
+better, and the prototype is deleted.
+
+## 🔴 5. `launch`: the new site is live
+
+**Delivers:** the new site replaces the placeholder at rohandrummond.co.nz, after a check on a
+real phone.
 
 ## Out of scope
 
