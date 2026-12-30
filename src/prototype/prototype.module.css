@@ -184,6 +184,118 @@ html:has(.site[data-theme='dark']) {
   white-space: nowrap;
 }
 
+.projects {
+  --text-gap: 12px;
+}
+
+.projects h3 {
+  grid-area: name;
+  font-weight: 500;
+}
+
+.projects h3 a {
+  text-decoration-line: none;
+}
+
+.projects h3 a:hover,
+.projects h3 a:focus-visible {
+  color: var(--ink);
+  text-decoration-line: underline;
+}
+
+.projects h3 .icon {
+  margin-right: 0;
+  margin-left: 6px;
+  color: var(--grey);
+}
+
+.shot {
+  grid-area: shot;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: auto;
+  margin-bottom: 24px;
+  aspect-ratio: 5 / 3;
+  border: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--ink) 5%, var(--page));
+  color: var(--grey);
+  font: 400 13px/28px var(--mono);
+  object-fit: cover;
+}
+
+.blurb {
+  grid-area: blurb;
+  margin-top: var(--text-gap);
+  color: var(--grey);
+  font: 400 16px/26px var(--sans);
+}
+
+.stack {
+  display: flex;
+  grid-area: stack;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  min-height: 28px;
+  margin-top: var(--text-gap);
+}
+
+.stack li {
+  padding: 0 6px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 50%, var(--page));
+  line-height: 20px;
+}
+
+.projects > li {
+  display: grid;
+  grid-template-areas:
+    'shot'
+    'name'
+    'stack'
+    'blurb';
+  align-items: baseline;
+}
+
+.projects > li + li {
+  margin-top: 96px;
+}
+
+@media (min-width: 640px) {
+  .projects > li {
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      'shot shot'
+      'name stack'
+      'blurb blurb';
+    column-gap: 16px;
+  }
+
+  .stack {
+    margin-top: 0;
+  }
+}
+
+/* A touch screen has no hover, so there the icon always shows */
+@media (hover: hover) {
+  .projects h3 .icon {
+    width: 0;
+    margin-left: 0;
+    opacity: 0;
+    transition:
+      opacity 0.15s ease-out,
+      width 0.15s ease-out,
+      margin-left 0.15s ease-out;
+  }
+
+  .projects h3 a:is(:hover, :focus-visible) .icon {
+    width: 16px;
+    margin-left: 6px;
+    opacity: 1;
+  }
+}
+
 .icon {
   display: inline-block;
   width: 16px;
