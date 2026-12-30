@@ -81,10 +81,25 @@ html:has(.site[data-theme='dark']) {
   font: 400 13px/28px var(--mono);
 }
 
+.themeButton {
+  margin: -8px;
+  padding: 8px;
+  color: var(--grey);
+  cursor: pointer;
+}
+
+.themeButton:hover {
+  color: var(--ink);
+}
+
 @media (hover: hover) {
   :is(.contactLinks a, .themeButton):hover .icon {
     scale: var(--grow);
   }
+}
+
+.site[data-theme='dark'] .themeButton .icon {
+  rotate: 180deg;
 }
 
 .column {
@@ -296,12 +311,29 @@ html:has(.site[data-theme='dark']) {
   }
 }
 
+.footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 96px;
+  margin-bottom: 48px;
+}
+
 .icon {
   display: inline-block;
   width: 16px;
   height: 16px;
   margin-right: 6px;
   vertical-align: -3px;
+}
+
+.unbroken {
+  white-space: nowrap;
+}
+
+.digit {
+  display: inline-block;
+  width: 1ch;
+  text-align: center;
 }
 
 @media (min-width: 700px) {
@@ -319,6 +351,18 @@ html:has(.site[data-theme='dark']) {
   .site {
     --face-size: 32px;
     --stuck-face-scale: 1;
+  }
+
+  .footer {
+    align-items: center;
+    gap: 16px;
+    /* With the page's own 12px this leaves 24px under the footer, the same as the sides */
+    margin-bottom: 12px;
+  }
+
+  /* The sky words are the one part of the line whose length is not known */
+  .footerSky {
+    display: none;
   }
 }
 
