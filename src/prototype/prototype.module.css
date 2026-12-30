@@ -96,6 +96,31 @@ html:has(.site[data-theme='dark']) {
   color: var(--grey);
 }
 
+/* The tooltip renders outside the page frame, under the sticky header and the ink unless lifted */
+.tooltipPlace {
+  z-index: 3;
+}
+
+/* The tooltip renders outside the page frame, so it names its font in full */
+.tooltip {
+  padding: 2px 8px;
+  background: var(--ink);
+  color: var(--page);
+  font:
+    400 12px/20px 'PP Neue Montreal Mono',
+    monospace;
+  transition: opacity 0.15s ease-out;
+}
+
+.tooltip:is([data-starting-style], [data-ending-style]) {
+  opacity: 0;
+}
+
+/* Closing at once keeps a label that changes on click from showing its new words on the way out */
+.tooltip[data-ending-style] {
+  transition: none;
+}
+
 .column p + p {
   margin-top: 20px;
 }
@@ -107,6 +132,14 @@ html:has(.site[data-theme='dark']) {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+.icon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+  vertical-align: -3px;
 }
 
 @media (min-width: 700px) {
