@@ -1,8 +1,7 @@
 # Roadmap
 
-A ground-up rebuild of rohandrummond.co.nz as a simple editorial page: very little on it, a
-plain wordmark, and type and layout doing the design work. One small Three.js feature sits on
-the page. The page ships first and has to be complete without the feature.
+A ground-up rebuild of rohandrummond.co.nz as a small site with two pages, About and Projects.
+Type and layout do the design work, with a pixel face and pixel ink for character.
 
 🔴 not started · 🟡 in progress · 🟢 done
 
@@ -19,22 +18,23 @@ pushes to `main` are refused. [Spec](specs/agent-setup/spec.md)
 review page and the first standards for the app code are written from it.
 [Spec](specs/scaffold/spec.md)
 
-## 🔴 3. `prototyping-setup`: page options can be compared
+## 🟢 3. `prototypes`: the page design is picked
 
-**Delivers:** a place to see page options side by side, on phone and desktop.
+**Delivers:** page designs compared in the app, and one chosen.
+[Spec](specs/prototypes/spec.md)
 
-## 🔴 4. `prototypes`: the page design is picked
+## 🔴 4. `implement-rebuild`: the picked design is built properly
 
-**Delivers:** options for layout, fonts and colours, built with real text, and one chosen.
+**Delivers:** the About and Projects pages, built from the picked prototype with the real text,
+project pictures and tests. Hand built parts are swapped for a library where one does the job
+better, and the prototype is deleted.
 
-## Later
+## 🔴 5. `launch`: the new site is live
 
-- Build the real page and ship it over the placeholder
-- Pick a feature: wordmark, monogram, small text portrait or a quiet background
+**Delivers:** the new site replaces the placeholder at rohandrummond.co.nz, after a check on a
+real phone.
 
 ## Out of scope
 
-- A 3D world, or several interactive pieces. One small feature keeps the content in front
-- A backend or live data. None of the feature ideas needs one
-- A terminal as the only way into the site. Research found it weak
-- A feature big enough to turn the build into a grind
+- 3D, or a terminal as the way into the site. Both were looked into and dropped
+- A backend
