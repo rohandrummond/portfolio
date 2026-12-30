@@ -1,8 +1,7 @@
 # Roadmap
 
-A ground-up rebuild of rohandrummond.co.nz as a simple editorial page: very little on it, a
-plain wordmark, and type and layout doing the design work. One small Three.js feature sits on
-the page. The page ships first and has to be complete without the feature.
+A ground-up rebuild of rohandrummond.co.nz as a small site with two pages, About and Projects.
+Type and layout do the design work, with a pixel face and pixel ink for character.
 
 🔴 not started · 🟡 in progress · 🟢 done
 
@@ -19,22 +18,19 @@ pushes to `main` are refused. [Spec](specs/agent-setup/spec.md)
 review page and the first standards for the app code are written from it.
 [Spec](specs/scaffold/spec.md)
 
-## 🔴 3. `prototyping-setup`: page options can be compared
+## 🟡 3. `prototypes`: the page design is picked
 
-**Delivers:** a place to see page options side by side, on phone and desktop.
-
-## 🔴 4. `prototypes`: the page design is picked
-
-**Delivers:** options for layout, fonts and colours, built with real text, and one chosen.
+**Delivers:** page designs compared in the app, and one chosen.
+[Spec](specs/prototypes/spec.md)
 
 ## Later
 
-- Build the real page and ship it over the placeholder
-- Pick a feature: wordmark, monogram, small text portrait or a quiet background
+- Review the picked prototype's code, and swap hand built parts for a library where one does
+  the job better
+- Write the real about text and project summaries
+- Build the real site from the picked prototype and ship it over the placeholder
 
 ## Out of scope
 
-- A 3D world, or several interactive pieces. One small feature keeps the content in front
-- A backend or live data. None of the feature ideas needs one
-- A terminal as the only way into the site. Research found it weak
-- A feature big enough to turn the build into a grind
+- 3D, or a terminal as the way into the site. Both were looked into and dropped
+- A backend
